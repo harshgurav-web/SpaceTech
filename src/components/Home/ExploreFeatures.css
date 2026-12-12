@@ -1,0 +1,182 @@
+/* ===== SECTION HEADER ===== */
+.explore-section {
+  padding: 80px 40px;
+  max-width: 1540px;
+  margin: auto;
+}
+
+.section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  color: var(--accent-primary);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.explore-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* ===== CARD BASE ===== */
+.explore-card {
+  position: relative;
+  height: 320px;
+  /* Slightly increased for better image presence */
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  /* Solid fallback deep background */
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  backdrop-filter: blur(25px);
+}
+
+.explore-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 60px var(--glow-color);
+  border-color: var(--accent-primary);
+}
+
+/* ===== CARD VISUAL (Full Fill) ===== */
+.card-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  z-index: 1;
+  opacity: 0.7;
+  /* Blend with card base */
+}
+
+/* High-Contrast Legibility Overlay */
+.card-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right,
+      var(--bg-primary) 0%,
+      rgba(var(--bg-primary-rgb), 0.7) 40%,
+      transparent 80%);
+  z-index: 2;
+}
+
+.explore-card:hover .card-visual {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+/* ===== IMAGE SOURCES ===== */
+.map-visual {
+  background-image: url('/map.png');
+}
+
+.earth-visual {
+  background-image: url('/earth(2).png');
+}
+
+.satellite-visual {
+  background-image: url('/satellite.png');
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+  position: relative;
+  z-index: 10;
+  padding: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 65%;
+  /* Adjusted for better text layout over overlay */
+}
+
+.card-content h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  color: var(--heading-color);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px var(--glow-color);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card-content p {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  /* Maximum brightness for P text */
+  line-height: 1.5;
+  margin-bottom: 30px;
+  font-weight: 600;
+  opacity: 0.95;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Adjust premium button for cards */
+.explore-card .premium-btn {
+  padding: 12px 28px;
+  font-size: 1.3rem;
+  width: fit-content;
+  background: var(--accent-primary);
+  color: var(--btn-text);
+  border: none;
+  font-weight: 800;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .explore-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-section {
+    padding: 60px 15px;
+  }
+
+  .explore-cards {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .explore-card {
+    height: 300px;
+  }
+
+  .card-visual::after {
+    background: linear-gradient(to bottom,
+        rgba(var(--bg-primary-rgb), 0.5) 0%,
+        var(--bg-primary) 100%);
+  }
+
+  .card-content {
+    max-width: 100%;
+    padding: 30px;
+    justify-content: flex-end;
+  }
+
+  .card-content h3 {
+    font-size: 2.1rem;
+  }
+
+  .card-content p {
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+  }
+}

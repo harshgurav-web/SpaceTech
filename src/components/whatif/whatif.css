@@ -1,0 +1,272 @@
+/* =========================================================
+   WHAT IF PREMIUM UI
+   Glassmorphism + Space Theme
+   ========================================================= */
+
+/* Shared Background from Learn Page */
+.whatif-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  overflow: hidden;
+  z-index: -10;
+}
+
+.whatif-bg::before,
+.whatif-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 130px 80px, #fff, rgba(0, 0, 0, 0));
+  background-size: 200px 200px;
+  animation: stars-move 30s linear infinite;
+  opacity: 0.8;
+}
+
+.whatif-bg::after {
+  background-size: 300px 300px;
+  animation: stars-move 40s linear infinite reverse;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(3px 3px at 50px 100px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(3px 3px at 150px 50px, #eee, rgba(0, 0, 0, 0));
+}
+
+@keyframes stars-move {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-200px);
+  }
+}
+
+.whatif-wrapper {
+  min-height: 100vh;
+  padding: 140px 20px 60px;
+  /* Increased top padding */
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Center vertically */
+}
+
+.whatif-container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  border-radius: 40px;
+  padding: 50px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 1s ease-out;
+  text-align: center;
+}
+
+.whatif-main-title {
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff 0%, var(--accent-primary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px var(--glow-color);
+}
+
+/* Scenario Card */
+.scenario-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: 30px;
+  margin: 30px 0;
+  transition: var(--premium-transition);
+}
+
+.scenario-question {
+  font-size: 2.4rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 40px;
+}
+
+/* Options */
+.whatif-options-list {
+  display: grid;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.whatif-option-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 25px;
+  cursor: pointer;
+  transition: var(--premium-transition);
+  text-align: left;
+}
+
+.whatif-option-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-primary);
+  transform: translateY(-5px);
+}
+
+.whatif-option-card.correct {
+  border-color: var(--accent-success);
+  background: rgba(0, 255, 136, 0.08);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+}
+
+.whatif-option-card.wrong {
+  border-color: #ff4d4d;
+  background: rgba(255, 77, 77, 0.08);
+}
+
+.option-main-text {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.option-explanation {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  opacity: 0.9;
+  animation: slideInDown 0.4s ease-out;
+}
+
+/* Buttons */
+.whatif-btn {
+  margin-top: 40px;
+  padding: 18px 45px;
+  background: var(--accent-primary);
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--premium-transition);
+}
+
+.whatif-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 217, 255, 0.4);
+}
+
+/* Loader */
+.whatif-loader {
+  padding: 100px 0;
+}
+
+.loader-text {
+  font-size: 2rem;
+  color: var(--accent-primary);
+  margin-top: 25px;
+  letter-spacing: 2px;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .whatif-wrapper {
+    padding: 100px 15px 40px;
+  }
+
+  .whatif-container {
+    padding: 25px 20px;
+    border-radius: 30px;
+  }
+
+  .whatif-main-title {
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+  }
+
+  .scenario-card {
+    padding: 25px 15px;
+    margin: 20px 0;
+    border-radius: 24px;
+  }
+
+  .scenario-question {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    line-height: 1.4;
+  }
+
+  .whatif-options-list {
+    gap: 12px;
+  }
+
+  .whatif-option-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .option-main-text {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .option-explanation {
+    font-size: 1.3rem;
+  }
+
+  .whatif-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.6rem;
+    margin-top: 25px;
+  }
+
+  .loader-text {
+    font-size: 1.6rem;
+  }
+}
